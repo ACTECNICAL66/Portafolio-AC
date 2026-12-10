@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV de Alejandro Cantón: desarrollo Full Stack, sistemas agénticos, electrónica, IoT, GIS e investigación. Dos páginas A4.">
+  <meta name="author" content="Alejandro Cantón">
+  <title>Alejandro Cantón | CV</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172536;
+      --ink-soft: #33475b;
+      --muted: #526477;
+      --navy: #112b43;
+      --navy-2: #193d59;
+      --accent: #57b5d2;
+      --line: #cbd7e1;
+      --panel: #edf3f7;
+      --panel-2: #f5f8fa;
+      --paper: #fff;
+      --page-bg: #e8edf1;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--page-bg); }
+    body { margin: 0; padding: 20px 16px 42px; color: var(--ink); background: var(--page-bg); font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.4; }
+    a { color: inherit; text-underline-offset: 2px; overflow-wrap: anywhere; }
+    .cv-actions { display: flex; max-width: 210mm; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 auto 14px; padding: 0 2px; }
+    .cv-actions-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cv-actions a, .cv-actions button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 8px 12px; border: 1px solid #bdcbd6; border-radius: 4px; background: white; color: var(--navy); font: inherit; font-size: 9pt; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .cv-actions .download { border-color: var(--navy); background: var(--navy); color: white; }
+    .cv-actions a:hover, .cv-actions button:hover { border-color: var(--accent); }
+    .cv-document { width: min(210mm, 100%); margin: 0 auto; }
+    .cv-page { display: flex; min-height: 297mm; flex-direction: column; overflow: hidden; margin: 0 0 18px; background: var(--paper); box-shadow: 0 12px 32px rgba(18, 43, 67, .14); }
+    .page-header { position: relative; padding: 8mm 9mm 6mm; border-bottom: 3px solid var(--accent); background: linear-gradient(112deg, var(--navy), var(--navy-2)); color: white; }
+    .page-header h1 { margin: 0; font-size: 25pt; line-height: 1.06; letter-spacing: -.035em; }
+    .page-header--continuation h1 { font-size: 18pt; }
+    .professional-title { margin: 4px 0 8px; color: #9bd4e7; font-size: 10pt; font-weight: 600; }
+    .header-contact { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 0; color: #e4edf4; font-size: 8.1pt; line-height: 1.45; }
+    .header-contact a { color: inherit; text-decoration: none; }
+    .header-contact a:hover { text-decoration: underline; }
+    .header-location { margin: 4px 0 0; color: #c6d5df; font-size: 8pt; }
+    .page-label { position: absolute; top: 8mm; right: 9mm; color: #8ed4e8; font-size: 7.5pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .page-header--continuation h1 { padding-right: 42mm; }
+    .page-layout { display: grid; min-height: 0; flex: 1; grid-template-columns: 34% 66%; }
+    .sidebar { padding: 7mm 6mm 6mm 8mm; background: var(--panel); border-right: 1px solid var(--line); }
+    .main-column { padding: 7mm 8mm 6mm; }
+    .sidebar-section, .main-section { margin: 0 0 14px; break-inside: avoid; }
+    .sidebar h2, .main-column h2 { margin: 0 0 7px; padding: 0 0 4px; border-bottom: 1px solid var(--line); color: var(--navy); font-size: 10pt; line-height: 1.2; letter-spacing: .045em; text-transform: uppercase; }
+    .sidebar h3 { margin: 8px 0 3px; color: var(--navy-2); font-size: 8.2pt; line-height: 1.25; }
+    .sidebar p { margin: 0 0 5px; color: var(--ink-soft); font-size: 8.2pt; line-height: 1.35; }
+    .sidebar .label { display: block; margin: 0 0 2px; color: var(--muted); font-size: 7pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 7px; }
+    .tag { display: inline-block; padding: 2px 5px; border: 1px solid #c7d3dd; border-radius: 9px; background: #f9fbfc; color: #25394c; font-size: 7.35pt; line-height: 1.25; }
+    .plain-list { margin: 0; padding: 0; list-style: none; }
+    .plain-list li { margin: 0 0 6px; color: var(--ink-soft); font-size: 8.15pt; line-height: 1.32; }
+    .plain-list strong { color: var(--ink); }
+    .entry { margin: 0 0 12px; break-inside: avoid; }
+    .entry h3 { margin: 0 0 2px; color: var(--ink); font-size: 9.5pt; line-height: 1.24; }
+    .entry-meta { margin: 0 0 4px; color: var(--muted); font-size: 8pt; }
+    .entry ul { margin: 4px 0 0; padding-left: 15px; }
+    .entry li { margin: 0 0 3px; padding-left: 1px; color: var(--ink-soft); font-size: 8.25pt; line-height: 1.32; }
+    .profile-summary { margin: 0; color: var(--ink-soft); font-size: 9pt; line-height: 1.44; }
+    .project-card, .research-card { margin: 0 0 7px; padding: 7px 8px; border: 1px solid #d9e2e9; border-left: 3px solid var(--accent); border-radius: 3px; background: var(--panel-2); break-inside: avoid; }
+    .project-card h3, .research-card h3 { margin: 0 0 3px; color: var(--navy); font-size: 8.8pt; line-height: 1.25; }
+    .project-card p, .research-card p { margin: 0; color: var(--ink-soft); font-size: 8.1pt; line-height: 1.34; }
+    .awards-list { margin: 0; padding: 0; list-style: none; }
+    .awards-list li { margin: 0 0 6px; color: var(--ink-soft); font-size: 8.2pt; line-height: 1.32; }
+    .awards-list strong { color: var(--ink); }
+    .page-footer { margin-top: auto; padding: 3mm 9mm; border-top: 1px solid var(--line); color: #6d7a86; font-size: 7pt; text-align: right; }
+    .muted-note { color: var(--muted); font-size: 7.7pt; line-height: 1.34; }
+    .no-print { display: block; }
+    @media (max-width: 760px) {
+      body { padding: 12px 8px 28px; }
+      .cv-actions { align-items: flex-start; flex-direction: column; }
+      .cv-actions-group { width: 100%; }
+      .cv-actions-group > * { flex: 1 1 auto; }
+      .cv-page { min-height: 0; }
+      .page-header { padding: 22px 20px 18px; }
+      .page-header h1 { font-size: 23pt; }
+      .page-label { top: 12px; right: 20px; font-size: 6.7pt; }
+      .page-header--continuation h1 { padding-right: 0; }
+      .page-layout { grid-template-columns: 1fr; }
+      .sidebar { order: 2; padding: 22px 20px; border-right: 0; border-top: 1px solid var(--line); }
+      .main-column { order: 1; padding: 22px 20px; }
+      .tag { font-size: 7.8pt; }
+    }
+    @page { size: A4; margin: 0; }
+    @media print {
+      html, body { width: 210mm; margin: 0; padding: 0; background: white; }
+      body { color: #172536; font-size: 8.4pt; line-height: 1.29; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .no-print { display: none !important; }
+      .cv-document { width: 210mm; margin: 0; }
+      .cv-page { width: 210mm; height: 297mm; min-height: 297mm; margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+      .cv-page:last-child { break-after: auto; page-break-after: auto; }
+      .page-header { height: 34mm; flex: 0 0 34mm; padding: 6.5mm 8mm 4mm; }
+      .page-header h1 { font-size: 23pt; }
+      .page-header--continuation h1 { font-size: 18pt; }
+      .professional-title { margin: 3px 0 5px; font-size: 9pt; }
+      .header-contact { gap: 2px 8px; font-size: 7.1pt; }
+      .header-location { margin-top: 2px; font-size: 7.2pt; }
+      .page-label { top: 6.5mm; right: 8mm; font-size: 6.7pt; }
+      .page-layout { height: 258mm; flex: 0 0 258mm; grid-template-columns: 34% 66%; overflow: hidden; }
+      .sidebar { padding: 5.5mm 5mm 4.5mm 7mm; }
+      .main-column { padding: 5.5mm 7mm 4.5mm; }
+      .sidebar-section, .main-section { margin-bottom: 9px; }
+      .sidebar h2, .main-column h2 { margin-bottom: 6px; padding-bottom: 3.5px; font-size: 9.1pt; }
+      .sidebar h3 { margin: 6px 0 2px; font-size: 8.1pt; }
+      .sidebar p, .plain-list li { font-size: 7.9pt; line-height: 1.3; }
+      .sidebar .label { font-size: 6.7pt; }
+      .tag-list { gap: 3px; margin: 3px 0 5px; }
+      .tag { padding: 1.5px 4px; font-size: 7pt; }
+      .plain-list li { margin-bottom: 5px; }
+      .entry { margin-bottom: 10px; }
+      .entry h3 { font-size: 9pt; }
+      .entry-meta { margin-bottom: 3px; font-size: 7.7pt; }
+      .entry ul { margin-top: 4px; padding-left: 14px; }
+      .entry li, .awards-list li { margin-bottom: 2.5px; font-size: 8.05pt; line-height: 1.31; }
+      .profile-summary { font-size: 8.6pt; line-height: 1.4; }
+      .project-card, .research-card { margin-bottom: 6px; padding: 6px 7px; }
+      .project-card h3, .research-card h3 { font-size: 8.5pt; }
+      .project-card p, .research-card p { font-size: 7.9pt; line-height: 1.32; }
+      .page-footer { height: 5mm; flex: 0 0 5mm; padding: 1.5mm 8mm; font-size: 6.3pt; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="cv-actions no-print" aria-label="Acciones del CV">
+    <a href="index.html#cv">← Volver al portafolio</a>
+    <div class="cv-actions-group">
+      <a class="download" href="Alejandro-Canton-CV.pdf" download>Descargar CV · Diseño A4 (2 páginas)</a>
+      <a href="Alejandro-Canton-CV-ATS.pdf" download>Descargar PDF ATS · Una columna</a>
+      <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </nav>
+
+  <main class="cv-document">
+    <section class="cv-page" aria-label="Página 1 de 2">
+      <header class="page-header">
+        <span class="page-label">Currículum vitae · Página 01</span>
+        <h1>Alejandro Cantón</h1>
+        <p class="professional-title">Desarrollador Full Stack · Sistemas Agénticos · Electrónica e IoT · Investigador</p>
+        <p class="header-contact">
+          <span>+54 351 860-9472</span>
+          <a href="mailto:alejandroucanton@gmail.com">alejandroucanton@gmail.com</a>
+          <a href="https://github.com/ACTECNICAL66">GitHub · ACTECNICAL66</a>
+          <a href="https://www.linkedin.com/in/alejandro-canton-one1">LinkedIn</a>
+          <a href="https://actecnical66.github.io/Portafolio-AC/">Portafolio</a>
+        </p>
+        <p class="header-location">Córdoba Capital, Argentina · CP 5014</p>
+      </header>
+      <div class="page-layout">
+        <aside class="sidebar" aria-label="Datos personales, habilidades e idiomas">
+          <section class="sidebar-section">
+            <h2>Datos personales</h2>
+            <ul class="plain-list">
+              <li><strong>Fecha de nacimiento</strong> · 14/02/2009</li>
+              <li><strong>Lugar de nacimiento</strong> · Córdoba Capital</li>
+              <li><strong>Género</strong> · hombre</li>
+              <li><strong>Estado civil</strong> · soltero</li>
+              <li><strong>Nacionalidad</strong> · argentina</li>
+            </ul>
+          </section>
+          <section class="sidebar-section">
+            <h2>Habilidades clave</h2>
+            <h3>Desarrollo web</h3>
+            <p>JavaScript, React, Node.js, Express, MongoDB (MERN), Django, HTML, CSS, Hostinger/VPS, DNS, SSL y bases de datos.</p>
+            <h3>IA y agentes</h3>
+            <p>Python, AIAC, desarrollo de agentes, n8n, Zapier e IA Workflows.</p>
+            <h3>Hardware e IoT</h3>
+            <p>ESP32-S3, ESP32-C3, sistemas embebidos, sensores, telemetría, C++, firmware, control de servos y robótica.</p>
+            <h3>Datos, GIS y 3D</h3>
+            <p>QGIS, análisis geoespacial, teledetección, Excel, Autodesk Fusion 360, SketchUp y modelado 3D.</p>
+            <h3>Diseño y productividad</h3>
+            <p>Canva, diseño gráfico, Figma, Microsoft Word y PowerPoint.</p>
+            <h3>Marketing digital</h3>
+            <p>SEO, SEM, analítica web y comercio electrónico.</p>
+          </section>
+          <section class="sidebar-section">
+            <h2>Idiomas</h2>
+            <ul class="plain-list">
+              <li><strong>Español</strong> · nativo</li>
+              <li><strong>Inglés</strong> · A2</li>
+              <li><strong>Alemán</strong> · A2</li>
+            </ul>
+          </section>
+        </aside>
+        <div class="main-column">
+          <section class="main-section" aria-labelledby="profile-title">
+            <h2 id="profile-title">Perfil profesional</h2>
+            <p class="profile-summary">Estudiante de último año de la Tecnicatura en Electrónica (IPET N.º 66), desarrollador Full Stack e investigador autónomo en Córdoba. Co-creador de HYDRO-SMART. Integro desarrollo web (MERN y Django), electrónica e IoT, GIS y teledetección, e inteligencia artificial aplicada. Me enfoco en proyectos de sostenibilidad hídrica y ciudades inteligentes, desde el análisis de datos y la telemetría ambiental hasta sistemas web y robótica embebida.</p>
+          </section>
+          <section class="main-section" aria-labelledby="experience-title">
+            <h2 id="experience-title">Experiencia y liderazgo</h2>
+            <article class="entry">
+              <h3>Desarrollador Web Freelance — Clientes independientes</h3>
+              <p class="entry-meta">Enero de 2026–Presente · Córdoba, Argentina</p>
+              <ul>
+                <li>Desarrollo de aplicaciones web para clientes con stack MERN.</li>
+                <li>Despliegue en Hostinger/VPS y configuración de DNS, SSL y bases de datos.</li>
+                <li>Proyectos: README.MD Project y plataformas comerciales para clientes (confidenciales).</li>
+              </ul>
+            </article>
+            <article class="entry">
+              <h3>Miembro líder, co-creador y Arquitecto de Software — HYDRO-SMART</h3>
+              <p class="entry-meta">Enero de 2025–Presente · Córdoba, Argentina</p>
+              <ul>
+                <li>Desarrollo de un ecosistema IoT integral para gestión hídrica con ESP32-S3 y ESP32-C3, adquisición de datos de sensores y telemetría en vivo; integración de componentes web MERN.</li>
+                <li>Análisis espacial con QGIS y procesamiento de estimaciones anuales históricas de NASA POWER (2000–2025) para siete puntos de coordenadas. Son estimaciones históricas, no telemetría en vivo ni polígonos de cuenca delimitados.</li>
+                <li>Coordinación de un equipo técnico de tres personas, gestión de tareas y elaboración de documentación técnica de 64 páginas.</li>
+                <li>Co-creación de El Fin de los Niños / HYDRO-SMART, ganador en dos instancias del NASA Space Apps Challenge.</li>
+              </ul>
+            </article>
+            <article class="entry">
+              <h3>Presidente del Centro de Estudiantes — IPET N.º 66</h3>
+              <p class="entry-meta">Octubre de 2025–Presente · Córdoba, Argentina</p>
+              <ul>
+                <li>Representación de más de 600 estudiantes, gestión institucional y despliegue de una aplicación.</li>
+                <li>Coordinación de actividades académicas y culturales, y participación en decisiones estratégicas.</li>
+              </ul>
+            </article>
+          </section>
+          <section class="main-section" aria-labelledby="opportunities-title">
+            <h2 id="opportunities-title">Pasantías y oportunidades</h2>
+            <p class="muted-note">En Córdoba: desarrollo de software, IoT, ciencia de datos, investigación aplicada, emprendimiento tecnológico (HYDRO-SMART / El Fin de los Niños) y colaboraciones académicas internacionales.</p>
+          </section>
+        </div>
+      </div>
+      <footer class="page-footer">Pág. 01 / 02 &nbsp;|&nbsp; Alejandro Cantón &nbsp;|&nbsp; CV 2026</footer>
+    </section>
+
+    <section class="cv-page" aria-label="Página 2 de 2">
+      <header class="page-header page-header--continuation">
+        <span class="page-label">Currículum vitae · Página 02</span>
+        <h1>Alejandro Cantón</h1>
+        <p class="professional-title">Desarrollo Full Stack · Electrónica · Investigación</p>
+        <p class="header-contact">
+          <span>+54 351 860-9472</span>
+          <a href="mailto:alejandroucanton@gmail.com">alejandroucanton@gmail.com</a>
+          <a href="https://github.com/ACTECNICAL66">GitHub · ACTECNICAL66</a>
+          <a href="https://www.linkedin.com/in/alejandro-canton-one1">LinkedIn</a>
+        </p>
+        <p class="header-location">Córdoba, Argentina · <a href="https://actecnical66.github.io/Portafolio-AC/">actecnical66.github.io/Portafolio-AC</a></p>
+      </header>
+      <div class="page-layout">
+        <aside class="sidebar" aria-label="Educación, certificaciones y competencias">
+          <section class="sidebar-section">
+            <h2>Educación y cursos</h2>
+            <ul class="plain-list">
+              <li><strong>Tecnicatura en Electrónica</strong><br>IPET N.º 66 “Dr. José Antonio Balseiro” · 2021–2027 (en curso).</li>
+              <li><strong>Formación autónoma</strong><br>Desarrollo web Full Stack, programación, GIS y teledetección, modelado 3D y marketing digital · septiembre de 2023–presente.</li>
+              <li><strong>Taller SIG desde Cero · 30 h</strong><br>Instituto Ambiental GIS · enero–marzo de 2025.</li>
+              <li><strong>Relaciones Internacionales</strong><br>OAJNU Córdoba · agosto–noviembre de 2025.</li>
+              <li><strong>Idioma alemán</strong><br>Campus de Córdoba · marzo–agosto de 2025 · A2.</li>
+              <li><strong>IA Workflows</strong><br>BIG School (Romuald Fons) · septiembre–diciembre de 2025.</li>
+              <li><strong>Marketing Digital y Comercio Electrónico</strong><br>Grow with Google · enero–febrero de 2026.</li>
+              <li><strong>Desarrollo Web Full Stack y lenguajes de código</strong><br>Programming Hub · enero de 2026–presente.</li>
+            </ul>
+          </section>
+          <section class="sidebar-section">
+            <h2>Certificaciones</h2>
+            <ul class="plain-list">
+              <li><strong>Lenguajes de código</strong> · Programming Hub · 2026.</li>
+              <li><strong>Marketing Digital y Comercio Electrónico</strong> · Grow with Google · 2026.</li>
+              <li><strong>IA Workflows</strong> · BIG School · 2025.</li>
+              <li><strong>Certificación OAJNU Córdoba</strong> · 2025.</li>
+              <li><strong>Diploma Taller SIG</strong> · Instituto Ambiental GIS · 2025.</li>
+            </ul>
+          </section>
+          <section class="sidebar-section">
+            <h2>Competencias transversales</h2>
+            <p>Liderazgo, comunicación, coordinación y gestión de equipos, documentación técnica, persistencia, análisis matemático y resolución de problemas.</p>
+          </section>
+          <section class="sidebar-section">
+            <h2>Intereses personales</h2>
+            <p>Aprendizaje continuo, lectura, resolución de problemas y actividad física.</p>
+          </section>
+        </aside>
+        <div class="main-column">
+          <section class="main-section" aria-labelledby="projects-title">
+            <h2 id="projects-title">Proyectos destacados</h2>
+            <article class="project-card">
+              <h3>AIAC y El Fin de los Niños · Python e IA</h3>
+              <p>AIAC reúne un agente y herramientas en Python; El Fin de los Niños es un sitio web de IA especializada vinculado al proyecto hídrico.</p>
+            </article>
+            <article class="project-card">
+              <h3>Neun · Robot cuadrúpedo · C++</h3>
+              <p>Proyecto de robótica embebida con firmware C++, ESP32-S3, mando ESP32-C3 y control de servos; el alcance de hardware y firmware se documenta por separado.</p>
+            </article>
+            <article class="project-card">
+              <h3>Chip Laboratory 66 y APP-BALSE-QUIZ</h3>
+              <p>Plataforma web de herramientas técnicas y calculadoras, incluida una calculadora de Ohm; APP-BALSE-QUIZ es un concepto de experiencia tipo quiz con interacción y gamificación.</p>
+            </article>
+          </section>
+          <section class="main-section" aria-labelledby="research-title">
+            <h2 id="research-title">Investigación científica y computacional</h2>
+            <article class="research-card">
+              <h3>Teorema de la Unidad Latente</h3>
+              <p>Demostración formal de una identidad invariante en repdigits y constantes universales según la longitud del dígito: C<sub>k</sub> = (10<sup>k</sup> − 1)/(9k).</p>
+            </article>
+            <article class="research-card">
+              <h3>Principio de Incertidumbre Computacional · v3.0</h3>
+              <p>Marco teórico sobre P vs. NP desde una perspectiva termodinámico-informacional; documento de más de 50 páginas y simulaciones exploratorias en Python. No se presenta como prueba de P ≠ NP ni como límite universal.</p>
+            </article>
+          </section>
+          <section class="main-section" aria-labelledby="awards-title">
+            <h2 id="awards-title">Premios y reconocimientos</h2>
+            <ul class="awards-list">
+              <li><strong>NASA Space Apps Challenge:</strong> ganador en dos instancias con HYDRO-SMART.</li>
+              <li><strong>ONIET:</strong> 3.er puesto nacional en Smart City (2025); 1.er puesto por mayor cantidad de medallas y distinción “Coolest Project” (2026).</li>
+              <li><strong>Feria de Ciencias Provincial (2025):</strong> clasificación a instancia provincial con El Fin de los Niños / HYDRO-SMART.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <footer class="page-footer">Pág. 02 / 02 &nbsp;|&nbsp; Alejandro Cantón &nbsp;|&nbsp; CV 2026</footer>
+    </section>
+  </main>
+</body>
+</html>
